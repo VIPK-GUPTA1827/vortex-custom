@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Digital | Cyber-Futuristic Web Development & App Studio</title>
+    <meta name="description" content="Vortex Digital is an ultra-premium futuristic web studio. We build high-speed glassmorphic web applications, SaaS dashboards, and high-converting storefronts.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js & GSAP 3D Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- 3D WebGL Three.js Canvas Container -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Space Particle Canvas Background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Interactive Cursor Glow Spotlight -->
+    <div id="cursor-spotlight"></div>
+
+    <!-- Ambient Glowing Energy Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-symbol">&lt;/&gt;</span>
+                <span class="logo-vortex">Vortex</span><span class="logo-digital">.Digital</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#services">Capabilities</a>
+                <a href="#portfolio">Our Work</a>
+                <a href="#calculator">Price Estimator</a>
+                <a href="#contact" class="btn-primary-outline header-cta">Launch Project</a>
+            </nav>
+
+            <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Open Menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav">
+        <button class="mobile-nav-close" id="menu-close" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="mobile-nav-content">
+            <a href="#services" class="mobile-nav-item">Capabilities</a>
+            <a href="#portfolio" class="mobile-nav-item">Our Work</a>
+            <a href="#calculator" class="mobile-nav-item">Price Estimator</a>
+            <a href="#contact" class="mobile-nav-item mobile-cta-btn">Launch Project</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Pitch Section -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content reveal-left">
+                    <div class="badge-new">
+                        <i class="fa-solid fa-bolt text-cyan"></i>
+                        <span>NEXT-GEN FRONTEND DIGITAL STUDIO</span>
+                    </div>
+                    <h1>We Shape the <span class="text-glow">Digital Cosmos</span></h1>
+                    <p class="hero-subtitle">Futuristic, high-speed websites, SaaS dashboards, and custom interactive tools engineered to turn visitors into paying clients. Crafted with modern web technologies, zero generic templates, and pure innovation.</p>
+                    
+                    <div class="hero-actions">
+                        <a href="#calculator" class="btn-primary reveal-pop delay-1">
+                            <span>Calculate Cost Estimate</span>
+                            <i class="fa-solid fa-calculator"></i>
+                        </a>
+                        <a href="#portfolio" class="btn-secondary reveal-pop delay-2">Explore Live Work</a>
+                        <a href="https://wa.me/919321773060?text=Hi%20Vortex%20Digital!%20I%20want%20to%20discuss%20a%20web%20project." target="_blank" rel="noopener noreferrer" class="btn-whatsapp reveal-pop delay-3">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Instant WhatsApp Chat</span>
+                        </a>
+                    </div>
+
+                    <!-- Live Metrics Bar -->
+                    <div class="hero-metrics reveal-up delay-4">
+                        <div class="metric-item">
+                            <span class="metric-val text-cyan">100%</span>
+                            <span class="metric-lbl">Custom Code</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-item">
+                            <span class="metric-val text-orange">&lt; 0.8s</span>
+                            <span class="metric-lbl">Page Load Time</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-item">
+                            <span class="metric-val text-purple">24/7</span>
+                            <span class="metric-lbl">Active Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal-right delay-2">
+                    <!-- Clean 3D WebGL Three.js Target Zone -->
+                    <div class="vortex-3d-wrapper"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (Capabilities) -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header reveal-pop">
+                    <span class="section-eyebrow">CAPABILITIES</span>
+                    <h2>Our Cosmic <span class="text-glow-orange">Engineering</span></h2>
+                    <p>We don't build generic websites. We design interactive products that wow customers at first glance.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card reveal-up delay-1">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3>Full-Stack Web Applications</h3>
+                        <p>Scalable MERN & Python web platforms featuring WebSockets, authentication, escrow transactions, and dynamic UI logic.</p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card reveal-up delay-2">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3>Glassmorphic Web Design</h3>
+                        <p>Stunning UI layouts with vibrant gradient glows, glassmorphism backdrop blurs, micro-interactions, and 100/100 performance.</p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card reveal-up delay-3">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-square-poll-vertical"></i>
+                        </div>
+                        <h3>Local CRM & Dashboards</h3>
+                        <p>Administrative control panels, interactive revenue charts, admin PIN security locks, and local database capabilities.</p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card reveal-up delay-4">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3>Local SEO & Compression</h3>
+                        <p>Google search ranking optimization, asset compression, structured schema markup, and rapid client acquisition pipelines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Portfolio Showcase (All 6 Client Builds) -->
+        <section id="portfolio" class="portfolio-section">
+            <div class="container">
+                <div class="section-header reveal-pop">
+                    <span class="section-eyebrow">PORTFOLIO</span>
+                    <h2>Featured Galactic <span class="text-glow">Projects</span></h2>
+                    <p>Explore full-stack applications, client CRMs, and live production storefronts deployed worldwide.</p>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="filter-controls reveal-up delay-1">
+                    <button class="filter-btn active" data-filter="all">All Systems</button>
+                    <button class="filter-btn" data-filter="fullstack">Full-Stack Apps</button>
+                    <button class="filter-btn" data-filter="service">Local Services</button>
+                    <button class="filter-btn" data-filter="food">Restaurants &amp; Cafes</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid">
+                    <!-- Project 1: SkillSphere -->
+                    <div class="project-card reveal-rotate delay-1" data-category="fullstack">
+                        <div class="project-image">
+                            <div class="project-overlay"></div>
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600" alt="SkillSphere Marketplace">
+                            <span class="project-tag">Full-Stack / MERN</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">SkillSphere Marketplace</h3>
+                            <p class="project-desc">Hyperlocal freelance platform featuring WebSocket real-time messaging, milestone escrow wallets, and proximity search.</p>
+                            <div class="project-btns">
+                                <a href="https://skillsphere-lake.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <span>Live Demo</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://github.com/VIPK-GUPTA1827/skillsphere" target="_blank" rel="noopener noreferrer" class="project-link git-link">
+                                    <span>Code</span>
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Binance Trading Engine -->
+                    <div class="project-card reveal-rotate delay-2" data-category="fullstack">
+                        <div class="project-image">
+                            <div class="project-overlay"></div>
+                            <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&q=80&w=600" alt="Binance Trading Bot">
+                            <span class="project-tag">Python / FastAPI</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Binance Trading Engine</h3>
+                            <p class="project-desc">Automated cryptocurrency futures trading system running HMAC-SHA256 request signing, real-time FastAPI dashboard & backtesting.</p>
+                            <div class="project-btns">
+                                <a href="https://github.com/VIPK-GUPTA1827/trading_bot" target="_blank" rel="noopener noreferrer" class="project-link git-link">
+                                    <span>GitHub Repository</span>
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: BillCraft Studio -->
+                    <div class="project-card reveal-rotate delay-3" data-category="fullstack">
+                        <div class="project-image">
+                            <div class="project-overlay"></div>
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600" alt="BillCraft Studio">
+                            <span class="project-tag">Web App / CRM</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">BillCraft Studio CRM</h3>
+                            <p class="project-desc">Premium client invoicing dashboard featuring dynamic PDF rendering, local storage persistence, and sales metric charts.</p>
+                            <div class="project-btns">
+                                <a href="https://billcraft-studio.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <span>Live Demo</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://github.com/VIPK-GUPTA1827/billcraft" target="_blank" rel="noopener noreferrer" class="project-link git-link">
+                                    <span>Code</span>
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Studio Zero Barbershop -->
+                    <div class="project-card reveal-rotate delay-4" data-category="service">
+                        <div class="project-image">
+                            <div class="project-overlay"></div>
+                            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600" alt="Studio Zero Barber Shop">
+                            <span class="project-tag">Local Service</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Studio Zero Barbershop</h3>
+                            <p class="project-desc">A premium editorial barbershop showcase and booking interface built for a local client business in Melbourne.</p>
+                            <div class="project-btns">
+                                <a href="https://studioo-zero.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <span>Visit Live Site</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Starry HK Cafe -->
+                    <div class="project-card reveal-rotate delay-5" data-category="food">
+                        <div class="project-image">
+                            <div class="project-overlay"></div>
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600" alt="Starry Hong Kong Cafe">
+                            <span class="project-tag">Food &amp; Beverage</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Starry Hong Kong Cafe</h3>
+                            <p class="project-desc">Elegant aesthetic restaurant landing page with dynamic tabs, menu lists, and custom receipt generation modal.</p>
+                            <div class="project-btns">
+                                <a href="https://starry-hong-kong-cafe.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <span>Visit Live Site</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: A8 Tiger Fitness Gym -->
+                    <div class="project-card reveal-rotate delay-6" data-category="service">
+                        <div class="project-image">
+                            <div class="project-overlay"></div>
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=600" alt="A8 Tiger Fitness Gym">
+                            <span class="project-tag">Fitness / Gym</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">A8 Tiger Fitness Gym</h3>
+                            <p class="project-desc">High-energy fitness gym landing page featuring responsive booking slots, trainer grids, and membership pricing.</p>
+                            <div class="project-btns">
+                                <a href="https://a8tiger-fitness.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <span>Visit Live Site</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Price/Cost Estimator -->
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">ESTIMATOR</span>
+                    <h2>Interactive <span class="text-glow">Cost Estimator</span></h2>
+                    <p>Configure your project scale and features to generate an instant transparent quote in USD or INR.</p>
+                </div>
+
+                <div class="calculator-grid">
+                    <!-- Calculator Inputs Side -->
+                    <div class="calc-inputs-card">
+                        <!-- Currency Switcher Header -->
+                        <div class="currency-toggle-wrapper">
+                            <span class="curr-label">Select Currency:</span>
+                            <div class="curr-switch">
+                                <button type="button" class="curr-btn active" data-curr="USD">$ USD</button>
+                                <button type="button" class="curr-btn" data-curr="INR">₹ INR</button>
+                            </div>
+                        </div>
+
+                        <!-- Project Type Radios -->
+                        <div class="input-group">
+                            <span class="input-label" id="lbl-proj-type">1. Select Project Type</span>
+                            <div class="calc-radio-group" aria-labelledby="lbl-proj-type">
+                                <label class="calc-radio-card selected">
+                                    <input type="radio" name="project-type" value="landing" checked data-price-usd="99" data-price-inr="7999">
+                                    <span class="radio-name">Landing Page</span>
+                                    <span class="radio-price display-curr-price">Base: $99</span>
+                                </label>
+                                <label class="calc-radio-card">
+                                    <input type="radio" name="project-type" value="booking" data-price-usd="199" data-price-inr="15999">
+                                    <span class="radio-name">Booking Web App</span>
+                                    <span class="radio-price display-curr-price">Base: $199</span>
+                                </label>
+                                <label class="calc-radio-card">
+                                    <input type="radio" name="project-type" value="ecommerce" data-price-usd="299" data-price-inr="23999">
+                                    <span class="radio-name">E-Commerce Store</span>
+                                    <span class="radio-price display-curr-price">Base: $299</span>
+                                </label>
+                                <label class="calc-radio-card">
+                                    <input type="radio" name="project-type" value="custom" data-price-usd="399" data-price-inr="31999">
+                                    <span class="radio-name">Custom Web Platform</span>
+                                    <span class="radio-price display-curr-price">Base: $399</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Range Slider: Page Count -->
+                        <div class="input-group">
+                            <div class="slider-header">
+                                <label for="page-slider" class="input-label mb-tight">2. Total Pages Needed</label>
+                                <span class="slider-val-tag"><span id="page-count-val">1</span> Page</span>
+                            </div>
+                            <input type="range" id="page-slider" min="1" max="15" value="1" class="custom-slider" aria-label="Total Pages Needed" title="Total Pages Needed">
+                            <div class="slider-labels">
+                                <span>1 Page</span>
+                                <span>8 Pages</span>
+                                <span>15 Pages</span>
+                            </div>
+                        </div>
+
+                        <!-- Feature Checkboxes -->
+                        <div class="input-group">
+                            <span class="input-label" id="lbl-addons">3. Add-on Enhancements</span>
+                            <div class="calc-checkbox-group" aria-labelledby="lbl-addons">
+                                <label class="calc-checkbox-card">
+                                    <input type="checkbox" name="addons" value="seo" data-price-usd="40" data-price-inr="2999" aria-label="Local SEO Setup">
+                                    <span class="check-name">Local SEO Setup</span>
+                                    <span class="check-price display-curr-price">+$40</span>
+                                </label>
+                                <label class="calc-checkbox-card">
+                                    <input type="checkbox" name="addons" value="speed" data-price-usd="40" data-price-inr="2999" aria-label="Speed Optimization">
+                                    <span class="check-name">Speed Optimization</span>
+                                    <span class="check-price display-curr-price">+$40</span>
+                                </label>
+                                <label class="calc-checkbox-card">
+                                    <input type="checkbox" name="addons" value="admin" data-price-usd="60" data-price-inr="4999" aria-label="Admin PIN Lock">
+                                    <span class="check-name">Admin PIN Lock</span>
+                                    <span class="check-price display-curr-price">+$60</span>
+                                </label>
+                                <label class="calc-checkbox-card">
+                                    <input type="checkbox" name="addons" value="db" data-price-usd="80" data-price-inr="5999" aria-label="Database Storage Integration">
+                                    <span class="check-name">Database Integration</span>
+                                    <span class="check-price display-curr-price">+$80</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Priority Delivery Switch -->
+                        <div class="input-group">
+                            <div class="speed-toggle-container">
+                                <div class="speed-text">
+                                    <label for="express-delivery" class="input-label mb-tight">4. Express Delivery Priority</label>
+                                    <span class="speed-desc">Guaranteed 48-72 hour rush delivery (+25%)</span>
+                                </div>
+                                <label class="switch" for="express-delivery">
+                                    <input type="checkbox" id="express-delivery" aria-label="Express Delivery Priority" title="Express Delivery Priority">
+                                    <span class="switch-slider rounded"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Output Card -->
+                    <div class="calc-display-card">
+                        <div class="display-container">
+                            <h3 class="display-heading">Estimate Summary</h3>
+                            <div class="display-divider"></div>
+                            
+                            <div class="display-row">
+                                <span>Base Rate</span>
+                                <span id="display-base-price">$99</span>
+                            </div>
+                            <div class="display-row">
+                                <span>Pages Surcharge</span>
+                                <span id="display-pages-price">$0</span>
+                            </div>
+                            <div class="display-row">
+                                <span>Add-ons Total</span>
+                                <span id="display-addons-price">$0</span>
+                            </div>
+                            <div class="display-row hidden-field" id="row-express">
+                                <span class="text-orange">Express Rush (+25%)</span>
+                                <span id="display-express-price" class="text-orange">$0</span>
+                            </div>
+
+                            <div class="display-divider"></div>
+
+                            <div class="total-row">
+                                <span>Total Estimated Cost</span>
+                                <span id="display-total-price" class="price-glow">$99</span>
+                            </div>
+                            <p class="estimate-note">*Subject to final agreement scope confirmation.</p>
+
+                            <button type="button" class="btn-primary btn-block" id="apply-estimate-btn">
+                                <span>Lock in Quote &amp; Proceed</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Direct Contact Lead Acquisition Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">CONTACT</span>
+                    <h2>Let's Build Something <span class="text-glow">Legendary</span></h2>
+                    <p>Ready to upgrade your web presence? Reach out and our engineering team will respond within 2 hours.</p>
+                </div>
+
+                <div class="contact-form-container">
+                    <form id="lead-form" onsubmit="event.preventDefault();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="lead-name" class="form-label">Full Name</label>
+                                <input type="text" id="lead-name" class="form-input" placeholder="e.g. Vipin Gupta" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lead-email" class="form-label">Email Address</label>
+                                <input type="email" id="lead-email" class="form-input" placeholder="name@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lead-business" class="form-label">Business / Project Name</label>
+                                <input type="text" id="lead-business" class="form-input" placeholder="e.g. Cyber Brand Studio">
+                            </div>
+                            <div class="form-group">
+                                <label for="lead-service" class="form-label">Selected Service</label>
+                                <select id="lead-service" class="form-input">
+                                    <option value="landing">Landing Page</option>
+                                    <option value="booking">Booking Web Application</option>
+                                    <option value="ecommerce">E-Commerce Storefront</option>
+                                    <option value="custom">Custom Web Platform</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group margin-top">
+                            <label for="lead-notes" class="form-label">Project Requirements / Description</label>
+                            <textarea id="lead-notes" class="form-input" rows="4" placeholder="Describe your vision, goals, or target deadline..."></textarea>
+                        </div>
+
+                        <div class="form-group hidden-field" id="estimate-input-field">
+                            <label for="lead-estimate" class="form-label">Selected Calculator Estimate</label>
+                            <input type="text" id="lead-estimate" class="form-input" readonly>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-block margin-top">
+                            <span>Submit Project Inquiry</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Receipt Confirmation Modal -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-card glassmorphic-modal">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2 class="receipt-header">Inquiry Received!</h2>
+            <p class="receipt-subheader">Thank you for reaching out to Vortex Digital. Your estimate card has been generated.</p>
+
+            <div class="receipt-details">
+                <div class="receipt-row">
+                    <span>Reference ID</span>
+                    <strong id="receipt-ref" class="text-cyan">VTX-87625</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Client Name</span>
+                    <strong id="receipt-name">-</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Project Scope</span>
+                    <strong id="receipt-service-type">-</strong>
+                </div>
+                <div class="receipt-row total-row hidden-field" id="receipt-price-row">
+                    <span>Estimate Summary</span>
+                    <strong id="receipt-cost" class="text-orange">$0</strong>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <a href="https://wa.me/919321773060" target="_blank" rel="noopener noreferrer" class="btn-whatsapp btn-block text-center mb-tight">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Connect on WhatsApp</span>
+                </a>
+                <button type="button" class="btn-secondary btn-block" id="success-close-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="logo-symbol">&lt;/&gt;</span>
+                <span class="logo-vortex">Vortex</span><span class="logo-digital">.Digital</span>
+                <p class="footer-pitch">Engineering ultra-fast digital storefronts and bespoke web applications.</p>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; 2026 Vortex Digital. Designed &amp; Engineered by <a href="https://vipinguptaportfollio.netlify.app/" target="_blank" rel="noopener noreferrer" class="author-highlight-link">Vipin G.</a> All rights reserved.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://fiverr.com/users/vipk_1827" target="_blank" rel="noopener noreferrer" title="Fiverr Profile"><i class="fa-solid fa-briefcase"></i></a>
+                <a href="https://freelancer.com/u/viping45" target="_blank" rel="noopener noreferrer" title="Freelancer Profile"><i class="fa-solid fa-laptop-code"></i></a>
+                <a href="https://github.com/VIPK-GUPTA1827" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://wa.me/919321773060" target="_blank" rel="noopener noreferrer" title="WhatsApp Chat"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core JavaScript -->
+    <script src="index.js"></script>
+</body>
+</html>
